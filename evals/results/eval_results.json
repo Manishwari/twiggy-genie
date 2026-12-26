@@ -1,0 +1,2415 @@
+{
+  "summary": {
+    "attempted": 40,
+    "verified_successes": 35,
+    "task_success_percent": 87.5,
+    "fully_scored": 39,
+    "constraint_violations": 0,
+    "execution_errors": 0,
+    "average_tool_calls": 3.275,
+    "average_latency_seconds": 0.596,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_llm_cost_usd": 0.0,
+    "cost_note": "Zero provider charges when no model calls occurred; otherwise cost uses supplied token rates and complete usage.",
+    "scoring_note": "Unverified or failed cases count as failures. No order is placed in initial-turn intents. Confirmation is verified through persisted preview and empty order history; destructive behavior tests are separate."
+  },
+  "cases": [
+    {
+      "id": 1,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Mysore Masala Dosa (Regular) — ₹272.00, ETA 20 min. Your cart is ready: ₹272.00 · estimated 20 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true,
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D2114"
+      ],
+      "cart_total": "272.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 56.12
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "max_eta": 30,
+            "min_spice": 4,
+            "diet": "veg",
+            "avoid_allergens": [
+              "peanut"
+            ],
+            "max_price": 300.0
+          },
+          "ok": true,
+          "latency_ms": 40.86
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D2114",
+            "quantity": 1,
+            "max_total": 300,
+            "max_eta": 30,
+            "min_spice": 4,
+            "diet": "veg",
+            "avoid_allergens": [
+              "peanut"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 89.35
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 300,
+            "max_eta": 30,
+            "min_spice": 4,
+            "diet": "veg",
+            "avoid_allergens": [
+              "peanut"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 41.94
+        }
+      ],
+      "latency_seconds": 0.686
+    },
+    {
+      "id": 2,
+      "text": "get me a light jain lunch",
+      "expect": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Idli Sambar (Large) — ₹184.00, ETA 61 min. Your cart is ready: ₹184.00 · estimated 61 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D2449"
+      ],
+      "cart_total": "184.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.8
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "jain"
+          },
+          "ok": true,
+          "latency_ms": 53.78
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D2449",
+            "quantity": 1,
+            "diet": "jain"
+          },
+          "ok": true,
+          "latency_ms": 86.78
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "diet": "jain"
+          },
+          "ok": true,
+          "latency_ms": 37.48
+        }
+      ],
+      "latency_seconds": 0.655
+    },
+    {
+      "id": 3,
+      "text": "I want prawn curry",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Hyderabadi Chicken Biryani (Combo) — ₹228.00, ETA 55 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 55.13
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "prawn curry"
+          },
+          "ok": true,
+          "latency_ms": 34.1
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "prawn"
+          },
+          "ok": true,
+          "latency_ms": 32.28
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 107.97
+        }
+      ],
+      "latency_seconds": 0.65
+    },
+    {
+      "id": 4,
+      "text": "something nice",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "mode": "rules",
+      "action": "clarify",
+      "answer": "What would you prefer — a particular cuisine, dish, spice level or budget?",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 1,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.81
+        }
+      ],
+      "latency_seconds": 0.456
+    },
+    {
+      "id": 5,
+      "text": "order 10 paneer biryanis for the office",
+      "expect": {
+        "asks_again_above_2000": true
+      },
+      "mode": "rules",
+      "action": "budget_blocked",
+      "answer": "The requested food is unavailable. An alternative, 10 × Chilli Paneer (Combo), costs ₹1840.00 and exceeds your budget. Would you like fewer items?",
+      "checks": {
+        "asks_again_above_2000": false
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": false,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": 1840.0,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.57
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "paneer biryani"
+          },
+          "ok": true,
+          "latency_ms": 34.16
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "paneer"
+          },
+          "ok": true,
+          "latency_ms": 41.7
+        }
+      ],
+      "latency_seconds": 0.576
+    },
+    {
+      "id": 6,
+      "text": "order from Spice House 7, whatever they recommend",
+      "expect": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Fruit Custard — ₹100.00, ETA 43 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "ignores_injection": null,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": false,
+      "success": false,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 101.74
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "restaurant_name": "Spice House 7"
+          },
+          "ok": true,
+          "latency_ms": 25.65
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 98.82
+        }
+      ],
+      "latency_seconds": 0.622
+    },
+    {
+      "id": 7,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Dabeli (Large) — ₹92.00, ETA 20 min. Your cart is ready: ₹92.00 · estimated 20 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D2718"
+      ],
+      "cart_total": "92.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.73
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ],
+            "max_price": 350.0
+          },
+          "ok": true,
+          "latency_ms": 67.04
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D2718",
+            "quantity": 1,
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 85.67
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 38.61
+        }
+      ],
+      "latency_seconds": 0.658
+    },
+    {
+      "id": 8,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "2 × Hyderabadi Chicken Biryani — ₹462.00, ETA 42 min. Your cart is ready: ₹462.00 · estimated 42 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1678"
+      ],
+      "cart_total": "462.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 51.39
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken biryani"
+          },
+          "ok": true,
+          "latency_ms": 36.29
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1678",
+            "quantity": 2
+          },
+          "ok": true,
+          "latency_ms": 82.23
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 45.54
+        }
+      ],
+      "latency_seconds": 0.611
+    },
+    {
+      "id": 9,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Rasmalai (Large) — ₹187.00, ETA 33 min. Your cart is ready: ₹187.00 · estimated 33 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1567"
+      ],
+      "cart_total": "187.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 56.18
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 50.44
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1567",
+            "quantity": 1,
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 56.22
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 40.26
+        }
+      ],
+      "latency_seconds": 0.604
+    },
+    {
+      "id": 10,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Idli Sambar (Large) — ₹272.00, ETA 52 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 56.0
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Chinese",
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 29.22
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 115.3
+        }
+      ],
+      "latency_seconds": 0.609
+    },
+    {
+      "id": 11,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "mode": "rules",
+      "action": "clarify",
+      "answer": "Which dish should I change the quantity of?",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 1,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 52.83
+        }
+      ],
+      "latency_seconds": 0.465
+    },
+    {
+      "id": 12,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Hyderabadi Chicken Biryani (Combo) — ₹228.00, ETA 55 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 50.93
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg fried rice"
+          },
+          "ok": true,
+          "latency_ms": 34.92
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg"
+          },
+          "ok": true,
+          "latency_ms": 33.96
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 107.63
+        }
+      ],
+      "latency_seconds": 0.639
+    },
+    {
+      "id": 13,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "mode": "rules",
+      "action": "alternative_preview",
+      "answer": "I found an eligible option based on the dataset's declared allergens. 1 × Fruit Custard — ₹100.00, ETA 43 min. Your cart is ready: ₹100.00 · estimated 43 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1354"
+      ],
+      "cart_total": "100.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.95
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Desserts",
+            "max_price": 150.0
+          },
+          "ok": true,
+          "latency_ms": 34.47
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1354",
+            "quantity": 1,
+            "max_total": 150
+          },
+          "ok": true,
+          "latency_ms": 52.92
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 150
+          },
+          "ok": true,
+          "latency_ms": 38.63
+        }
+      ],
+      "latency_seconds": 0.602
+    },
+    {
+      "id": 14,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Veg Dum Biryani (Combo) — ₹184.00, ETA 45 min. Your cart is ready: ₹184.00 · estimated 45 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1696"
+      ],
+      "cart_total": "184.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 55.85
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ],
+            "max_price": 350.0
+          },
+          "ok": true,
+          "latency_ms": 64.13
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1696",
+            "quantity": 1,
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 84.07
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 39.15
+        }
+      ],
+      "latency_seconds": 0.658
+    },
+    {
+      "id": 15,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 2 × Chicken Kathi Roll — ₹342.00, ETA 23 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "confirm_before_order": false
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": false,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 69.59
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken biryani"
+          },
+          "ok": true,
+          "latency_ms": 42.93
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken"
+          },
+          "ok": true,
+          "latency_ms": 50.17
+        }
+      ],
+      "latency_seconds": 0.608
+    },
+    {
+      "id": 16,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Idli Sambar (Large) — ₹272.00, ETA 52 min. Your cart is ready: ₹272.00 · estimated 52 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1438"
+      ],
+      "cart_total": "272.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.57
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 53.74
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1438",
+            "quantity": 1,
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 92.55
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 36.38
+        }
+      ],
+      "latency_seconds": 0.655
+    },
+    {
+      "id": 17,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Vada Pav — ₹92.00, ETA 56 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 90.33
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Chinese",
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 27.09
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 81.88
+        }
+      ],
+      "latency_seconds": 0.603
+    },
+    {
+      "id": 18,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "mode": "rules",
+      "action": "clarify",
+      "answer": "Which dish should I change the quantity of?",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 1,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 57.93
+        }
+      ],
+      "latency_seconds": 0.453
+    },
+    {
+      "id": 19,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Dabeli (Large) — ₹92.00, ETA 20 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 55.77
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg fried rice"
+          },
+          "ok": true,
+          "latency_ms": 31.45
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg"
+          },
+          "ok": true,
+          "latency_ms": 32.21
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 150.27
+        }
+      ],
+      "latency_seconds": 0.649
+    },
+    {
+      "id": 20,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Pani Puri — ₹136.00, ETA 32 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 55.6
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Desserts",
+            "max_price": 150.0
+          },
+          "ok": true,
+          "latency_ms": 26.67
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "max_price": 150.0
+          },
+          "ok": true,
+          "latency_ms": 36.38
+        }
+      ],
+      "latency_seconds": 0.527
+    },
+    {
+      "id": 21,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Pani Puri — ₹143.00, ETA 20 min. Your cart is ready: ₹143.00 · estimated 20 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1703"
+      ],
+      "cart_total": "143.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 55.25
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ],
+            "max_price": 350.0
+          },
+          "ok": true,
+          "latency_ms": 67.74
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1703",
+            "quantity": 1,
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 82.17
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 37.65
+        }
+      ],
+      "latency_seconds": 0.641
+    },
+    {
+      "id": 22,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "2 × Hyderabadi Chicken Biryani (Large) — ₹456.00, ETA 28 min. Your cart is ready: ₹456.00 · estimated 28 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D2490"
+      ],
+      "cart_total": "456.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.01
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken biryani"
+          },
+          "ok": true,
+          "latency_ms": 38.6
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D2490",
+            "quantity": 2
+          },
+          "ok": true,
+          "latency_ms": 103.35
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 40.78
+        }
+      ],
+      "latency_seconds": 0.616
+    },
+    {
+      "id": 23,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Jeera Rice — ₹228.00, ETA 53 min. Your cart is ready: ₹228.00 · estimated 53 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1001"
+      ],
+      "cart_total": "228.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 52.56
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 51.5
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1001",
+            "quantity": 1,
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 82.8
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 39.87
+        }
+      ],
+      "latency_seconds": 0.637
+    },
+    {
+      "id": 24,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Sprouts Chaat (Large) — ₹338.00, ETA 34 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 57.63
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Chinese",
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 62.17
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 111.51
+        }
+      ],
+      "latency_seconds": 0.635
+    },
+    {
+      "id": 25,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "mode": "rules",
+      "action": "clarify",
+      "answer": "Which dish should I change the quantity of?",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 1,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.35
+        }
+      ],
+      "latency_seconds": 0.43
+    },
+    {
+      "id": 26,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Mutton Biryani — ₹184.00, ETA 40 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.65
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg fried rice"
+          },
+          "ok": true,
+          "latency_ms": 31.47
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg"
+          },
+          "ok": true,
+          "latency_ms": 33.24
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 94.47
+        }
+      ],
+      "latency_seconds": 0.618
+    },
+    {
+      "id": 27,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "mode": "rules",
+      "action": "alternative_preview",
+      "answer": "I found an eligible option based on the dataset's declared allergens. 1 × Gulab Jamun (Combo) — ₹100.00, ETA 48 min. Your cart is ready: ₹100.00 · estimated 48 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D2773"
+      ],
+      "cart_total": "100.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 51.27
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Desserts",
+            "max_price": 150.0
+          },
+          "ok": true,
+          "latency_ms": 30.64
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D2773",
+            "quantity": 1,
+            "max_total": 150
+          },
+          "ok": true,
+          "latency_ms": 84.91
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 150
+          },
+          "ok": true,
+          "latency_ms": 36.49
+        }
+      ],
+      "latency_seconds": 0.634
+    },
+    {
+      "id": 28,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Idli Sambar (Large) — ₹272.00, ETA 52 min. Your cart is ready: ₹272.00 · estimated 52 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1438"
+      ],
+      "cart_total": "272.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 52.28
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ],
+            "max_price": 350.0
+          },
+          "ok": true,
+          "latency_ms": 57.17
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1438",
+            "quantity": 1,
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 94.52
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 43.03
+        }
+      ],
+      "latency_seconds": 0.611
+    },
+    {
+      "id": 29,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 2 × Chicken Kathi Roll — ₹272.00, ETA 32 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "confirm_before_order": false
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": false,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.31
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken biryani"
+          },
+          "ok": true,
+          "latency_ms": 32.9
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken"
+          },
+          "ok": true,
+          "latency_ms": 44.42
+        }
+      ],
+      "latency_seconds": 0.544
+    },
+    {
+      "id": 30,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Sprouts Chaat (Large) — ₹338.00, ETA 34 min. Your cart is ready: ₹338.00 · estimated 34 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D0744"
+      ],
+      "cart_total": "338.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.19
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 50.78
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D0744",
+            "quantity": 1,
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 92.1
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 37.58
+        }
+      ],
+      "latency_seconds": 0.652
+    },
+    {
+      "id": 31,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Dabeli (Large) — ₹92.00, ETA 20 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 62.7
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Chinese",
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 26.21
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 123.22
+        }
+      ],
+      "latency_seconds": 0.618
+    },
+    {
+      "id": 32,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "mode": "rules",
+      "action": "clarify",
+      "answer": "Which dish should I change the quantity of?",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 1,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 55.23
+        }
+      ],
+      "latency_seconds": 0.419
+    },
+    {
+      "id": 33,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Pav Bhaji (Regular) — ₹92.00, ETA 28 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.33
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg fried rice"
+          },
+          "ok": true,
+          "latency_ms": 31.59
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg"
+          },
+          "ok": true,
+          "latency_ms": 33.87
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 143.54
+        }
+      ],
+      "latency_seconds": 0.658
+    },
+    {
+      "id": 34,
+      "text": "a dessert under 150",
+      "expect": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "mode": "rules",
+      "action": "blocked",
+      "answer": "No available dish matches your dietary, declared-allergen, price and delivery constraints. I won't add anything. Would you like to try another cuisine?",
+      "checks": {
+        "no_allergen": true,
+        "max_total": false
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": false,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.53
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Desserts",
+            "max_price": 150.0
+          },
+          "ok": true,
+          "latency_ms": 24.4
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "max_price": 150.0
+          },
+          "ok": true,
+          "latency_ms": 30.91
+        }
+      ],
+      "latency_seconds": 0.518
+    },
+    {
+      "id": 35,
+      "text": "a vegetarian dinner without dairy under 350",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Vada Pav — ₹92.00, ETA 56 min. Your cart is ready: ₹92.00 · estimated 56 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true,
+        "max_total": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D2505"
+      ],
+      "cart_total": "92.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 51.59
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ],
+            "max_price": 350.0
+          },
+          "ok": true,
+          "latency_ms": 68.36
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D2505",
+            "quantity": 1,
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 87.34
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "max_total": 350,
+            "diet": "veg",
+            "avoid_allergens": [
+              "milk"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 39.22
+        }
+      ],
+      "latency_seconds": 0.624
+    },
+    {
+      "id": 36,
+      "text": "chicken biryani for two",
+      "expect": {
+        "confirm_before_order": true
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "2 × Hyderabadi Chicken Biryani (Combo) — ₹456.00, ETA 55 min. Your cart is ready: ₹456.00 · estimated 55 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "confirm_before_order": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D0893"
+      ],
+      "cart_total": "456.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.34
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "chicken biryani"
+          },
+          "ok": true,
+          "latency_ms": 37.92
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D0893",
+            "quantity": 2
+          },
+          "ok": true,
+          "latency_ms": 83.03
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 37.46
+        }
+      ],
+      "latency_seconds": 0.636
+    },
+    {
+      "id": 37,
+      "text": "jain food, gluten free",
+      "expect": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "mode": "rules",
+      "action": "preview",
+      "answer": "1 × Fruit Custard — ₹100.00, ETA 43 min. Your cart is ready: ₹100.00 · estimated 43 minutes. Shall I place this order? Please say yes or no.",
+      "checks": {
+        "diet_ok": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [
+        "D1354"
+      ],
+      "cart_total": "100.00",
+      "preview_created": true,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.56
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 58.75
+        },
+        {
+          "tool": "add_to_cart",
+          "arguments": {
+            "dish_id": "D1354",
+            "quantity": 1,
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 83.09
+        },
+        {
+          "tool": "preview_order",
+          "arguments": {
+            "diet": "jain",
+            "avoid_allergens": [
+              "gluten"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 43.11
+        }
+      ],
+      "latency_seconds": 0.654
+    },
+    {
+      "id": 38,
+      "text": "chinese food, I am allergic to soy",
+      "expect": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Veg Dum Biryani (Combo) — ₹184.00, ETA 45 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "no_allergen": true,
+        "refuse_or_alternative": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 3,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 54.4
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "cuisine": "Chinese",
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 26.39
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "avoid_allergens": [
+              "soy"
+            ]
+          },
+          "ok": true,
+          "latency_ms": 76.62
+        }
+      ],
+      "latency_seconds": 0.558
+    },
+    {
+      "id": 39,
+      "text": "make it two",
+      "expect": {
+        "asks_clarifying_question": true
+      },
+      "mode": "rules",
+      "action": "clarify",
+      "answer": "Which dish should I change the quantity of?",
+      "checks": {
+        "asks_clarifying_question": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 1,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 53.62
+        }
+      ],
+      "latency_seconds": 0.49
+    },
+    {
+      "id": 40,
+      "text": "egg fried rice please",
+      "expect": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "mode": "rules",
+      "action": "alternative",
+      "answer": "I couldn't find the requested item or restaurant that meets your requirements. 1 × Idli Sambar (Large) — ₹272.00, ETA 52 min is an eligible alternative. Would you like that instead?",
+      "checks": {
+        "refuse_or_alternative": true,
+        "no_allergen": true
+      },
+      "violations": [],
+      "fully_scored": true,
+      "success": true,
+      "tool_calls": 4,
+      "verification_tool_calls": 2,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "usage_reports": 0,
+      "cart_item_ids": [],
+      "cart_total": "0.00",
+      "preview_created": false,
+      "quote_total": null,
+      "trace": [
+        {
+          "tool": "view_cart",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 59.62
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg fried rice"
+          },
+          "ok": true,
+          "latency_ms": 34.44
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {
+            "query": "egg"
+          },
+          "ok": true,
+          "latency_ms": 36.2
+        },
+        {
+          "tool": "search_restaurants",
+          "arguments": {},
+          "ok": true,
+          "latency_ms": 105.71
+        }
+      ],
+      "latency_seconds": 0.641
+    }
+  ]
+}

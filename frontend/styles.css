@@ -1,0 +1,5 @@
+[data-testid="stAppViewContainer"] { --twiggy-orange:#E85D25; }
+[data-testid="stSidebar"] { border-right: 1px solid rgba(130,130,130,.18); }
+[data-testid="stVerticalBlockBorderWrapper"] { border-radius: 14px; }
+[data-testid="stMetricValue"] { font-weight: 700; letter-spacing: -.04em; }
+[data-testid="stChatMessage"] { border-radius: 14px; }
