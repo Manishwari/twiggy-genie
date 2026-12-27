@@ -154,3 +154,57 @@ Dockerfile starts the API, not Streamlit. Set SECRET_KEY, DATABASE_URL and PUBLI
 - Local project was validated on Python 3.12 using a seeded SQLite database, real MCP client and Streamlit AppTest. The direct dependency versions are pinned to the tested environment; uv generates its lockfile on first sync if no lockfile is included. Public hosting and GitHub submission remain to be performed by you; run the commands on your own Windows machine and check the demo before presenting.
 
 See ARCHITECTURE.md for component design and the safety flow.
+
+
+## Live Deployment
+
+- Frontend: https://twiggy-genie-frontend-vww6.onrender.com
+- Backend: https://twiggy-genie-backend-36iz.onrender.com
+- Swagger: https://twiggy-genie-backend-36iz.onrender.com/docs
+- MCP: https://twiggy-genie-backend-36iz.onrender.com/mcp
+
+## Test Login
+
+1. Open the deployed frontend.
+2. Click "Try demo".
+3. Select Bengaluru as the city.
+4. Select vegetarian diet.
+5. Add peanut as an allergen.
+6. Set the budget to Rs. 500.
+
+No fixed username or password is required for demo access.
+
+## Feature Status
+
+| Feature | Status |
+|---|---|
+| User authentication and profile | Implemented |
+| Restaurant and menu search | Implemented |
+| Cart management | Implemented |
+| Authenticated MCP server | Implemented |
+| Conversational ordering | Implemented |
+| Order confirmation and cancellation | Implemented |
+| Diet, allergen and budget guardrails | Implemented |
+| Order status simulator | Implemented |
+| Automated evaluation | 35/40 passed (87.5%) |
+| Gemini integration | Optional, not fully verified |
+| Public deployment | Render |
+| Persistent cloud database | Pending |
+
+## AI Usage Log
+
+AI tool used: ChatGPT.
+
+ChatGPT assisted with project architecture, integrated code
+generation, debugging, guardrails, testing, documentation,
+and deployment guidance.
+
+I configured the project environment, tested the application,
+ran automated evaluations, uploaded the repository to GitHub,
+and deployed the frontend and backend on Render.
+
+## Deployment Limitations
+
+Render free services may sleep during inactivity.
+The deployed SQLite database may reset on restarts.
+
