@@ -10,8 +10,7 @@ Swagger / REST -----------------------------------> FastAPI routers
                                                 / orders / simulator
                                                        |
                                        guarded SQLAlchemy async persistence
-                                           SQLite local / PostgreSQL hosted
-```
+                                  SQLite (local and Render) / PostgreSQL (supported)
 
 ## Modules
 
