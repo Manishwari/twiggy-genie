@@ -46,3 +46,50 @@ Orders, confirmation IDs, users and cart versions are persisted. Status is advan
 - Why is the confirmation ID code rather than prompt? The model cannot create a valid stored identifier, change ownership, reuse a consumed token or authorize a modified cart. Approval enforcement is transactional.
 - When ask versus act? Missing useful intent, unavailable requested food or ambiguity leads to a single useful question. A specific, feasible request can safely add to a cart, but placing an order needs an explicit subsequent yes.
 - Evaluation failure: the dataset's sample chicken-biryani requests may not have an available matching menu. We preserve diet, allergy, budget and restaurant constraints and request approval of a real alternative instead of fabricating a dish. These cases remain failures under strict scoring, and are documented in README.
+
+
+
+## Data Model
+
+| Entity | Description |
+|---|---|
+| User | Authentication, address, diet, allergens and budget |
+| Restaurant | Restaurant information, location and availability |
+| Dish | Menu items, pricing, dietary details and allergens |
+| Cart | User-specific shopping cart |
+| CartItem | Selected dishes and quantities |
+| Confirmation | Order confirmation ID, validity and approval |
+| Order | Order details, total amount and delivery status |
+| OrderItem | Ordered dishes, quantities and prices |
+
+### Entity Relationships
+
+- User to Cart: One-to-one
+- User to Orders: One-to-many
+- User to Confirmations: One-to-many
+- Restaurant to Dishes: One-to-many
+- Cart to CartItems: One-to-many
+- Dish to CartItems: One-to-many
+- Order to OrderItems: One-to-many
+
+## Technical Trade-offs
+
+| Technology | Reason and Trade-off |
+|---|---|
+| FastAPI | Asynchronous APIs and automatic validation |
+| MCP | Standardized communication with AI assistants |
+| Streamlit | Rapid frontend development with limited UI customization |
+| SQLite | Simple deployment but limited cloud persistence |
+| PostgreSQL | Supports persistent storage and concurrency |
+| Rules-based agent | Predictable execution but limited language flexibility |
+| Gemini | Optional LLM fallback, not fully verified |
+| Render | Simple cloud deployment with free-tier cold starts |
+| Polling | Simple order tracking without WebSocket complexity |
+
+## Future Improvements
+
+- Persistent PostgreSQL cloud database.
+- Improved Gemini integration.
+- WebSocket-based live order tracking.
+- Voice-based food ordering.
+- Improved natural-language understanding.
