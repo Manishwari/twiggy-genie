@@ -51,7 +51,7 @@ Original competition files are included in data/raw. The seed script imports the
 PowerShell:
 
 ```powershell
-$base = "http://127.0.0.1:8001"
+$base = "https://twiggy-genie-backend-36iz.onrender.com"
 $body = @{diet="veg"; allergens=@("peanut"); city="Bengaluru"; budget=500} | ConvertTo-Json
 $token = (Invoke-RestMethod -Method Post -Uri "$base/api/eval/token" -ContentType "application/json" -Body $body).token
 $token
@@ -151,7 +151,7 @@ Dockerfile starts the API, not Streamlit. Set SECRET_KEY, DATABASE_URL and PUBLI
 - The agent has a deterministic general-language planner and optional Gemini fallback, not 40 prerecorded responses. Gemini fallback does not receive authority to finalize an order. Some free-form requests may need clarification or fail; this is not a guarantee of perfect natural-language coverage.
 - Web agent memory is session-local. The cart and orders persist in the database. Status updates in the UI poll; this is not an SSE/WebSocket push implementation. No voice, group ordering, or payment gateway.
 - Delivery fees are simulated as zero; travel speed and status timings are estimates, not real logistics.
-- Local project was validated on Python 3.12 using a seeded SQLite database, real MCP client and Streamlit AppTest. The direct dependency versions are pinned to the tested environment; uv generates its lockfile on first sync if no lockfile is included. Public hosting and GitHub submission remain to be performed by you; run the commands on your own Windows machine and check the demo before presenting.
+- Local project was validated on Python 3.12 using a seeded SQLite database, real MCP client and Streamlit AppTest. The direct dependency versions are pinned to the tested environment; uv generates its lockfile on first sync if no lockfile is included. The project is hosted on Render and the source code is publicly available on GitHub.; run the commands on your own Windows machine and check the demo before presenting.
 
 See ARCHITECTURE.md for component design and the safety flow.
 
